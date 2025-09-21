@@ -39,7 +39,7 @@ const appearObserver = new IntersectionObserver((entries) => {
 slideElems.forEach(el => appearObserver.observe(el));
 fadeElems.forEach(el => appearObserver.observe(el));
 
-const text = "Hi, I am Naga Vamsi.";
+const text = "Hi, I am Naga Raju.";
 const typingSpeed = 150; // typing speed
 const erasingSpeed = 100; // erasing speed
 const delayBetween = 2000; // pause before erasing
