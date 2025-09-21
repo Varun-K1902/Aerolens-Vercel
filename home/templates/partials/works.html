@@ -1,0 +1,69 @@
+<!-- My Works Section -->
+ {% load static %}
+<section id="works" class="relative py-20 bg-white text-gray-900">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+        <h2 class="text-4xl sm:text-5xl font-extrabold mb-12 drop-shadow-md fade-up">My Works</h2>
+
+        <!-- Brand Shoots -->
+        <h3 class="text-2xl font-semibold mb-6 mt-12">Brand Shoots</h3>
+        <div class="grid gap-8 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-2">
+            <div class="cursor-pointer group relative overflow-hidden rounded-2xl shadow-lg transform transition duration-500 hover:scale-105 hover:shadow-[0_0_25px_rgba(59,130,246,0.7)] slide-left fade-up"
+                 onclick="openModal('https://drive.google.com/file/d/1-AtPpB3OBlBE9yte7pMLq414j2mUkVcn/preview', 'Tanishq')">
+                <img src="{% static 'images/tanishq.gif' %}" alt="Tanishq GIF" class="w-full h-72 object-cover rounded-2xl">
+                <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-500 rounded-2xl">
+                    <p class="text-white text-lg font-semibold drop-shadow-md">Tanishq</p>
+                </div>
+            </div>
+
+            <div class="cursor-pointer group relative overflow-hidden rounded-2xl shadow-lg transform transition duration-500 hover:scale-105 hover:shadow-[0_0_25px_rgba(59,130,246,0.7)] slide-right fade-up"
+                 onclick="openModal('https://drive.google.com/file/d/1p5pe4QKWYQqrJMIM2shpIGTiDp0nG5q3/preview', 'Titan')">
+                <img src="{% static 'images/titan.gif' %}" alt="Titan GIF" class="w-full h-72 object-cover rounded-2xl">
+                <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-500 rounded-2xl">
+                    <p class="text-white text-lg font-semibold drop-shadow-md">Titan</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Real Estate Shoots -->
+        <h3 class="text-2xl font-semibold mb-6 mt-12">Real Estate Shoots</h3>
+        <div class="grid gap-8 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-2">
+            <div class="cursor-pointer group relative overflow-hidden rounded-2xl shadow-lg transform transition duration-500 hover:scale-105 hover:shadow-[0_0_25px_rgba(59,130,246,0.7)] slide-left fade-up"
+                 onclick="openModal('https://drive.google.com/file/d/1O1InVngM50Pv8PQy_cPGbmWkaeyYJWda/preview', 'Prakruti Golden Fortune')">
+                <img src="{% static 'images/golden-fortune.gif' %}" alt="Golden Fortune GIF" class="w-full h-72 object-cover rounded-2xl">
+                <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-500 rounded-2xl">
+                    <p class="text-white text-lg font-semibold drop-shadow-md">Prakruti Golden Fortune</p>
+                </div>
+            </div>
+
+            <div class="cursor-pointer group relative overflow-hidden rounded-2xl shadow-lg transform transition duration-500 hover:scale-105 hover:shadow-[0_0_25px_rgba(59,130,246,0.7)] slide-right fade-up"
+                 onclick="openModal('https://drive.google.com/file/d/11SJjymShwYjWJWkAQ0QxlTP4r8P1i_Yg/preview', 'Prakruti White Fields')">
+                <img src="{% static 'images/white-fields.gif' %}" alt="White Fields GIF" class="w-full h-72 object-cover rounded-2xl">
+                <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-500 rounded-2xl">
+                    <p class="text-white text-lg font-semibold drop-shadow-md">Prakruti White Fields</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="videoModal" class="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50 hidden">
+        <div class="relative w-11/12 md:w-3/4 lg:w-2/3 xl:w-1/2">
+            <h3 id="modalTitle" class="text-white text-2xl font-semibold mb-2 text-center"></h3>
+            <iframe id="modalVideo" src="" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen class="w-full h-80 md:h-[450px] lg:h-[550px] rounded-xl shadow-lg"></iframe>
+            <button onclick="closeModal()" class="absolute top-2 right-2 text-white text-3xl font-bold">&times;</button>
+        </div>
+    </div>
+
+</section>
+
+<script>
+    function openModal(videoUrl, title) {
+        document.getElementById('modalVideo').src = videoUrl;
+        document.getElementById('modalTitle').innerText = title;
+        document.getElementById('videoModal').classList.remove('hidden');
+    }
+    function closeModal() {
+        document.getElementById('videoModal').classList.add('hidden');
+        document.getElementById('modalVideo').src = '';
+    }
+</script>
