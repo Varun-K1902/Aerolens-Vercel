@@ -8,7 +8,7 @@
         <h3 class="text-2xl font-semibold mb-6 mt-12">Brand Shoots</h3>
         <div class="grid gap-8 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-2">
             <div class="cursor-pointer group relative overflow-hidden rounded-2xl shadow-lg transform transition duration-500 hover:scale-105 hover:shadow-[0_0_25px_rgba(59,130,246,0.7)] slide-left fade-up"
-                 onclick="openModal('https://drive.google.com/file/d/1-AtPpB3OBlBE9yte7pMLq414j2mUkVcn/preview', 'Tanishq')">
+                 onclick="openModal('1-AtPpB3OBlBE9yte7pMLq414j2mUkVcn', 'Tanishq')">
                                       <video autoplay muted loop playsinline class="w-full h-72 object-cover rounded-2xl">
          <source src="{% static 'videos/tanishq.mp4' %}" type="video/mp4">
        </video>
@@ -18,7 +18,7 @@
             </div>
 
             <div class="cursor-pointer group relative overflow-hidden rounded-2xl shadow-lg transform transition duration-500 hover:scale-105 hover:shadow-[0_0_25px_rgba(59,130,246,0.7)] slide-right fade-up"
-                 onclick="openModal('https://drive.google.com/file/d/1p5pe4QKWYQqrJMIM2shpIGTiDp0nG5q3/preview', 'Titan')">
+                 onclick="openModal('1p5pe4QKWYQqrJMIM2shpIGTiDp0nG5q3', 'Titan')">
                                        <video autoplay muted loop playsinline class="w-full h-72 object-cover rounded-2xl">
          <source src="{% static 'videos/titan.mp4' %}" type="video/mp4"> 
        </video>
@@ -32,7 +32,7 @@
         <h3 class="text-2xl font-semibold mb-6 mt-12">Real Estate Shoots</h3>
         <div class="grid gap-8 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-2">
             <div class="cursor-pointer group relative overflow-hidden rounded-2xl shadow-lg transform transition duration-500 hover:scale-105 hover:shadow-[0_0_25px_rgba(59,130,246,0.7)] slide-left fade-up"
-                 onclick="openModal('https://drive.google.com/file/d/1O1InVngM50Pv8PQy_cPGbmWkaeyYJWda/preview', 'Prakruti Golden Fortune')">
+                 onclick="openModal('1O1InVngM50Pv8PQy_cPGbmWkaeyYJWda', 'Prakruti Golden Fortune')">
                                      <video autoplay muted loop playsinline class="w-full h-72 object-cover rounded-2xl">
          <source src="{% static 'videos/golden.mp4' %}" type="video/mp4">
        </video>
@@ -42,7 +42,7 @@
             </div>
 
             <div class="cursor-pointer group relative overflow-hidden rounded-2xl shadow-lg transform transition duration-500 hover:scale-105 hover:shadow-[0_0_25px_rgba(59,130,246,0.7)] slide-right fade-up"
-                 onclick="openModal('https://drive.google.com/file/d/11SJjymShwYjWJWkAQ0QxlTP4r8P1i_Yg/preview', 'Prakruti White Fields')">
+                 onclick="openModal('11SJjymShwYjWJWkAQ0QxlTP4r8P1i_Yg', 'Prakruti White Fields')">
                        <video autoplay muted loop playsinline class="w-full h-72 object-cover rounded-2xl">
          <source src="{% static 'videos/whitefield.mp4' %}" type="video/mp4">
        </video>
@@ -64,21 +64,30 @@
           allowfullscreen 
           class="rounded-xl shadow-lg">
   </iframe>
+  
 </div>
 
 <script>
-function openModal(videoUrl, title) {
-  const container = document.getElementById("videoContainer");
-  const frame = document.getElementById("videoFrame");
-  const videoTitle = document.getElementById("videoTitle");
+function openModal(fileId, title) {
+  const isDesktop = window.innerWidth > 600; // treat >768px as laptop/desktop
+  const videoUrl = `https://drive.google.com/file/d/${fileId}/preview`;
+  const directLink = `https://drive.google.com/file/d/${fileId}/view`;
 
-  // Set title and video
-  videoTitle.textContent = title;
-  frame.src = videoUrl;
+  if (isDesktop) {
+    // Show in iframe modal
+    const container = document.getElementById("videoContainer");
+    const frame = document.getElementById("videoFrame");
+    const videoTitle = document.getElementById("videoTitle");
 
-  // Show container
-  container.classList.remove("hidden");
-  container.scrollIntoView({ behavior: "smooth" });
+    videoTitle.textContent = title;
+    frame.src = videoUrl;
+
+    container.classList.remove("hidden");
+    container.scrollIntoView({ behavior: "smooth" });
+  } else {
+    // Open in a new tab (mobile/tablet)
+    window.open(directLink, "_blank");
+  }
 }
 </script>
 
