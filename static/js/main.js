@@ -18,6 +18,13 @@ window.addEventListener("load", () => {
     }
 });
 
+const mobileMenuButton = document.getElementById('mobile-menu-button');
+const mobileMenu = document.getElementById('mobile-menu');
+
+if (mobileMenuButton) {
+    mobileMenuButton.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+}
+
 // ===== Scroll Animations for About & Services =====
 const slideElems = document.querySelectorAll('.slide-left, .slide-right');
 const fadeElems = document.querySelectorAll('.fade-up');
