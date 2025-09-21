@@ -10,11 +10,11 @@ window.addEventListener("load", () => {
             logo.classList.add('show');
             setTimeout(() => {
                 texts.forEach((el, i) => {
-                    setTimeout(() => el.classList.add('show'), i * 300);
+                    setTimeout(() => el.classList.add('show'), i * 1000);
                 });
                 setTimeout(() => arrow.classList.add('show'), 800);
             }, 800);
-        }, 300);
+        }, 500);
     }
 });
 
@@ -75,34 +75,5 @@ const typingObserver = new IntersectionObserver((entries) => {
 
 typingObserver.observe(aboutSection);
 
-// ===== Modal for Works Section =====
-function openModal(videoUrl, title) {
-    const modal = document.getElementById('videoModal');
-    document.getElementById('modalVideo').src = videoUrl;
-    document.getElementById('modalTitle').innerText = title;
-    modal.classList.remove('hidden');
-}
 
-function closeModal() {
-    const modal = document.getElementById('videoModal');
-    modal.classList.add('hidden');
-    document.getElementById('modalVideo').src = '';
-}
 
-// ===== Navbar Mobile Toggle =====
-const mobileMenuButton = document.getElementById('mobile-menu-button');
-const mobileMenu = document.getElementById('mobile-menu');
-const navbar = document.getElementById('navbar');
-
-if(mobileMenuButton){
-    mobileMenuButton.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-}
-
-// ===== Navbar Hide on Scroll =====
-let lastScrollTop = 0;
-window.addEventListener("scroll", function() {
-    let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-    if(scrollTop > lastScrollTop) navbar.style.transform = "translateY(-100%)";
-    else navbar.style.transform = "translateY(0)";
-    lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
-}, false);
