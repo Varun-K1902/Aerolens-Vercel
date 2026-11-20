@@ -1,5 +1,0 @@
-django
-django-tailwind
-gunicorn
-python-decouple
-whitenoise
